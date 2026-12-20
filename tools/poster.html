@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>JX–01 poster render</title>
+<style>
+  body {
+    background: ivory;
+    font: 16px system-ui;
+    text-align: center;
+  }
+  canvas {
+    display: block;
+    margin: auto;
+    width: min(800px, 100%);
+  }
+  button {
+    font: inherit;
+    padding: 10px 20px;
+  }
+</style>
+<h1>JX–01 poster render</h1>
+<canvas></canvas>
+<button disabled>Save city.webp to public</button>
+<script type="module">
+  import * as T from 'three'
+  import { assembly } from '../src/model/system.js'
+  const canvas = document.querySelector('canvas')
+  const button = document.querySelector('button')
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    preserveDrawingBuffer: true,
+  })
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.setSize(1920, 1500, false)
+  const { scene, camera, update } = assembly()
+  update({ aspect: 1.28, t: 0.75 })
+  renderer.render(scene, camera)
+  button.disabled = false
+  button.onclick = () =>
+    canvas.toBlob(
+      async (blob) => {
+        const res = await fetch('/save-poster', { method: 'POST', body: blob })
+        button.textContent = res.ok ? 'Saved to public/city.webp' : 'Run npm run poster to save'
+      },
+      'image/webp',
+      0.94,
+    )
+</script>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+tools/check.png
+*.log
+.env*
+release/
+archive/
+.pages.git/
+prototypes/
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
